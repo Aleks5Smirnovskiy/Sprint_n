@@ -36,9 +36,9 @@ class RoutePage:
         except Exception:
             return False
 
-    def get_results_container_text(self):
+    def get_results_container_normalized_text(self):
         container = self.wait.until(EC.visibility_of_element_located(self.RESULTS_CONTAINER))
-        return container.text
+        return ' '.join(container.text.split())
 
     def get_route_cost_text(self):
         return self.wait.until(EC.visibility_of_element_located(self.ROUTE_COST)).text

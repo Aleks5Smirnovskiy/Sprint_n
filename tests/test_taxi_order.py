@@ -1,5 +1,3 @@
-import re
-
 import allure
 import pytest
 
@@ -89,10 +87,9 @@ class TestTaxiOrderFlow:
 
     @allure.title('В блоке Детали указана стоимость, соответствующая выбранному тарифу')
     def test_details_show_tariff_price(self, with_completed_order):
-        expected_price_text = with_completed_order.context['selected_tariff_price']
-        expected_price_num = re.search(r'\d+', expected_price_text).group()
+        expected_price_num = with_completed_order.context['selected_tariff_price_num']
         with_completed_order.status.click_details()
-        trip_cost_text = with_completed_order.status.get_trip_cost_text()
+        trip_cost_text = with_completed_order.status.get_trip_cost_price_number()
         assert expected_price_num in trip_cost_text
 
     @allure.title('Нажатие кнопки Отменить закрывает окно заказа')

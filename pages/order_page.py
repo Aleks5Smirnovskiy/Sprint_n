@@ -16,7 +16,6 @@ class OrderPage:
     REQUIREMENTS_BLOCK = (By.CSS_SELECTOR, '.reqs')
     REQUIREMENTS_HEADER = (By.CSS_SELECTOR, '.reqs-header')
     REQUIREMENTS_BODY = (By.CSS_SELECTOR, '.reqs-body')
-    LAPTOP_TABLE_CHECKBOX = (By.CSS_SELECTOR, '.switch-input')
     LAPTOP_TABLE_SLIDER = (By.CSS_SELECTOR, '.reqs-body .slider.round')
     ORDER_BUTTON = (By.CSS_SELECTOR, 'button.smart-button')
     TARIFF_PICKER = (By.CSS_SELECTOR, '.tariff-picker.shown')

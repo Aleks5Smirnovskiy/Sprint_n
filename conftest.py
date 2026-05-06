@@ -55,13 +55,15 @@ def with_same_addresses(app):
 
 @pytest.fixture
 def with_order_form(with_two_addresses):
+    with_two_addresses.route.click_route_type(test_data.ROUTE_TYPE_FAST)
     with_two_addresses.route.click_call_taxi()
     return with_two_addresses
 
 
 @pytest.fixture
 def with_search_modal(with_order_form):
-    with_order_form.context['selected_tariff_price'] = with_order_form.order.get_active_tariff_price()
+    price_text = with_order_form.order.get_active_tariff_price()
+    with_order_form.context['selected_tariff_price_num'] = price_text.replace('\u20bd', '').strip()
     with_order_form.order.enable_laptop_table_checkbox()
     with_order_form.order.click_order_button()
     with_order_form.status.wait_for_search_modal()

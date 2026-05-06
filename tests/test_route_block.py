@@ -13,5 +13,5 @@ class TestRouteBlock:
 
     @allure.title('При вводе одинакового адреса блок маршрута показывает Авто Бесплатно В пути 0 мин.')
     def test_same_address_shows_free_route_text(self, with_same_addresses):
-        results_text = ' '.join(with_same_addresses.route.get_results_container_text().split())
+        results_text = with_same_addresses.route.get_results_container_normalized_text()
         assert test_data.SAME_ADDRESS_ROUTE_TEXT in results_text

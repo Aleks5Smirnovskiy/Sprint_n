@@ -5,6 +5,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import NoSuchElementException
 
+import data.test_data as test_data
+
 
 class OrderStatusPage:
     ORDER_MODAL = (By.CSS_SELECTOR, '.order.shown')
@@ -31,7 +33,7 @@ class OrderStatusPage:
 
     def wait_for_search_modal(self):
         self.wait.until(
-            lambda d: d.find_element(*self.ORDER_TITLE).text == SEARCH_MODAL_TITLE_TEXT
+            lambda d: d.find_element(*self.ORDER_TITLE).text == test_data.SEARCH_MODAL_TITLE
         )
 
     def is_search_modal_shown(self):
@@ -59,7 +61,7 @@ class OrderStatusPage:
 
     def wait_for_completed_order(self):
         self.wait_long.until(
-            lambda d: COMPLETED_ORDER_TITLE_PART in d.find_element(*self.ORDER_TITLE).text
+            lambda d: test_data.COMPLETED_ORDER_TITLE_PART in d.find_element(*self.ORDER_TITLE).text
             and d.find_element(*self.ORDER_TITLE).text != '0 мин. и приедет'
         )
 
@@ -104,9 +106,11 @@ class OrderStatusPage:
         except Exception:
             return False
 
-    def get_trip_cost_text(self):
+    def get_trip_cost_price_number(self):
         self.wait.until(EC.visibility_of_element_located(self.ORDER_DETAILS))
-        return self.driver.find_element(*self.TRIP_COST_VALUE).text
+        text = self.driver.find_element(*self.TRIP_COST_VALUE).text
+        match = re.search(r'\d+', text)
+        return match.group() if match else ''
 
     def get_delivery_address(self):
         self.wait.until(EC.visibility_of_element_located(self.ORDER_DETAILS))
@@ -117,5 +121,4 @@ class OrderStatusPage:
         return self.driver.find_element(*self.DESTINATION_ADDRESS_VALUE).text
 
 
-COMPLETED_ORDER_TITLE_PART = 'мин. и приедет'
-SEARCH_MODAL_TITLE_TEXT = 'Поиск машины'
+
